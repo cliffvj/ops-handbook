@@ -1,0 +1,9 @@
+*.log
+*.csv
+*.zip
+*.pfx
+*.key
+*secret*
+.vscode/
+.DS_Store
+output/

@@ -1,0 +1,4 @@
+# Adjust to your teams
+*            @your-org/it-ops
+/playbooks/  @your-org/security @your-org/it-ops
+/scripts/    @your-org/it-ops

@@ -1,0 +1,26 @@
+stages: [lint]
+
+markdown:
+  stage: lint
+  image: node:20-alpine
+  script:
+    - npx --yes markdownlint-cli2 "**/*.md" --config .markdownlint.json
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+
+powershell:
+  stage: lint
+  image: mcr.microsoft.com/powershell:latest
+  script:
+    - pwsh -NoProfile -Command "Install-Module PSScriptAnalyzer -Force -Scope CurrentUser; $r = Invoke-ScriptAnalyzer -Path ./scripts -Recurse -Severity Error,Warning; $r | Format-Table; if ($r | Where Severity -eq 'Error') { exit 1 }"
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+
+secrets:
+  stage: lint
+  image: zricethezav/gitleaks:latest
+  script:
+    - gitleaks detect --source . --verbose
+  allow_failure: false
